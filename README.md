@@ -36,19 +36,21 @@ as found rather than tuning the model to the correlation; the comparison is limi
 |---|---|
 | Kovasznay flow (exact NS, Re 40), 8-64 cells across the domain | L2 velocity error 1.3e-2 -> 2.2e-5, **order 3.02**; H1 order 2.02; pressure order 2.10 |
 | Manufactured temperature on the computed Kovasznay flow (P2 + SUPG) | L2 order **3.26**, H1 order 2.06 |
-| Newton convergence | discrete residual below 1e-16 in every case |
+| Newton convergence | discrete residual (max norm) below 4e-15 in every case (largest 3.6e-15, `summary.json`) |
 | DFG 2D-1 benchmark, three meshes (4.7k / 8.1k / 29.8k cells) | cD 5.5663 / 5.5762 / **5.5787** (ref. 5.5795); cL 0.01042 / 0.01059 / **0.01061** (ref. 0.010619); dp 0.117393 / 0.117126 / **0.117505** (ref. 0.117520) |
 | Force evaluation | volume (residual-based) forces; surface integration converges more slowly (cD 5.5744 on the finest mesh) |
 | Mass balance, DFG channel | inflow = outflow to 3e-15 |
 | Energy balance, every heat-transfer case | wall heat = advected + diffusive heat through the boundaries, 0.09-0.36 % |
 | Mesh sensitivity | cylinder Re 40: Nu 3.2706 vs 3.2748 with 3.3x cells; tube bank Re 100: developed Nu 7.017 vs 7.045 with 3.9x cells |
 | Domain size | cylinder Re 1: Nu 0.824 vs 0.812 with a domain twice as large (the slowest-decaying case) |
-| Independent: temperature in P3 instead of P2 | cylinder Nu changes by 0.03 % (Re 20 and 40); tube bank developed Nu 6.984 vs 7.017 (0.5 %) |
+| Independent (`results/independent_checks.json`): temperature in P3 instead of P2 | cylinder Nu changes by 0.03 % (Re 20 and 40); tube bank developed Nu 6.984 vs 7.017 (0.5 %) |
 | Independent: plain Galerkin instead of SUPG | cylinder Nu identical to 4 digits; tube bank 7.017 in both |
 | Independent: Nu from the energy method (heat carried out) instead of the wall flux | 2.4654 vs 2.4595 (Re 20), 3.2757 vs 3.2705 (Re 40) |
+| Global momentum balance, cylinder | drag from the momentum and stress fluxes through the outer boundaries vs. the volume (residual) force: 0.03 % (Re 20), 0.17 % (Re 40); surface integral on the cylinder vs. volume force: 0.08 % |
+| Local (per-cell) balances, cylinder | net / gross flux through each cell boundary. Mass: at most 0.8 % in any cell, 2e-5 (Re 20) and 5e-5 (Re 40) summed over all cells; globally 9e-16. Energy: 3e-4 and 4e-4 summed over all cells; the absolute cell imbalances add up to 17 % and 22 % of the wall heat but cancel globally (Taylor-Hood and SUPG are not locally conservative) |
 
-The model is 2-D and steady with constant properties, so momentum and mass are conserved by the weak form and energy
-is checked globally above. 5 automated tests in `tests/`.
+The model is 2-D and steady with constant properties. Mass, momentum and energy close globally (above); locally, per
+cell, they close only approximately, as expected for Taylor-Hood elements and SUPG. 5 automated tests in `tests/`.
 
 ## Results
 
@@ -111,11 +113,13 @@ correlation-based cooler model would be conservative here.
 | `src/hx/meshes.py` | gmsh geometries: DFG channel, single cylinder, staggered tube bank with per-row tags |
 | `scripts/run_verification.py` | Kovasznay, heat MMS, DFG 2D-1 |
 | `scripts/run_analysis.py` | cylinder and tube-bank cases, correlations, reduced model, figures |
-| `scripts/independent_checks.py` | the same cases with P3 temperature, without SUPG, and with the energy method |
+| `scripts/independent_checks.py` | the same cases with P3 temperature, without SUPG, and with the energy method; cylinder momentum and local balances; writes `results/independent_checks.json` |
 
 ## Run (FEniCSx 0.11 with gmsh)
 
 ```bash
+micromamba create -n fx -f environment.yml   # conda-forge, versions used for the results
+micromamba activate fx
 python scripts/run_verification.py      # about 5 min
 python scripts/run_analysis.py          # about 10 min
 python scripts/independent_checks.py    # about 10 min

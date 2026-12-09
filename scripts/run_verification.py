@@ -1,6 +1,6 @@
 """Verification of the CFD solver: exact Navier-Stokes solution, manufactured heat solution, DFG benchmark.
 
-Writes results/verification.json and figures/fig1_verification.png. Run with the FEniCSx environment.
+Writes results/verification.json (no figure). Run with the FEniCSx environment.
 """
 import json
 import math

@@ -1,0 +1,81 @@
+{
+ "cylinder": {
+  "Re=20": {
+   "P2 + SUPG (production)": {
+    "Nu_wall_flux": 2.4595397835063944,
+    "Nu_energy_method": 2.4654290637258
+   },
+   "P3 + SUPG": {
+    "Nu_wall_flux": 2.4603107451401796,
+    "Nu_energy_method": 2.465587698731688
+   },
+   "P2 Galerkin, no SUPG": {
+    "Nu_wall_flux": 2.4595397121366536,
+    "Nu_energy_method": 2.4653964905023518
+   }
+  },
+  "Re=40": {
+   "P2 + SUPG (production)": {
+    "Nu_wall_flux": 3.2705471795076013,
+    "Nu_energy_method": 3.2756833344486407
+   },
+   "P3 + SUPG": {
+    "Nu_wall_flux": 3.2713953073354056,
+    "Nu_energy_method": 3.276183825529493
+   },
+   "P2 Galerkin, no SUPG": {
+    "Nu_wall_flux": 3.270545586831957,
+    "Nu_energy_method": 3.275918859973145
+   }
+  }
+ },
+ "tube_bank_Re100": {
+  "P2 + SUPG (production)": {
+   "Nu_developed": 7.017449003223568,
+   "Nu_row1": 5.458522992949319,
+   "energy_balance_rel": 0.001960835242196228
+  },
+  "P3 + SUPG": {
+   "Nu_developed": 6.984041052711184,
+   "Nu_row1": 5.4569304052043,
+   "energy_balance_rel": 0.003369462605973435
+  },
+  "P2 Galerkin": {
+   "Nu_developed": 7.01688337554124,
+   "Nu_row1": 5.458474839520681,
+   "energy_balance_rel": 0.001988484764853446
+  }
+ },
+ "cylinder_balances": {
+  "Re=20": {
+   "drag_surface": 1.034531088603694,
+   "drag_volume": 1.035407458610394,
+   "drag_outer_momentum_budget": 1.035078549389041,
+   "lift_surface": 2.2862801185661447e-06,
+   "lift_outer_momentum_budget": -3.4035427866932384e-05,
+   "drag_budget_vs_volume_rel": 0.00031766163032513243,
+   "drag_surface_vs_volume_rel": 0.0008464010949623722,
+   "mass_cell_net_over_gross_max": 0.008048335663613175,
+   "mass_cell_net_over_gross_L1": 2.0042188201009792e-05,
+   "mass_global_net_over_inflow": 8.802079243697569e-16,
+   "energy_cell_sum_abs_net_over_wall_heat": 0.1712701871866714,
+   "energy_cell_net_over_gross_L1": 0.00034422917838570615,
+   "cells": 28230
+  },
+  "Re=40": {
+   "drag_surface": 0.7711212981428651,
+   "drag_volume": 0.7717304809461426,
+   "drag_outer_momentum_budget": 0.7704456986659279,
+   "lift_surface": -2.7359071348275615e-06,
+   "lift_outer_momentum_budget": -5.3945751976639905e-05,
+   "drag_budget_vs_volume_rel": 0.0016648069655607284,
+   "drag_surface_vs_volume_rel": 0.0007893724795353774,
+   "mass_cell_net_over_gross_max": 0.007287886839645678,
+   "mass_cell_net_over_gross_L1": 4.7831860394546655e-05,
+   "mass_global_net_over_inflow": 7.6778996572005025e-16,
+   "energy_cell_sum_abs_net_over_wall_heat": 0.22378966028783182,
+   "energy_cell_net_over_gross_L1": 0.00042852038282786733,
+   "cells": 28230
+  }
+ }
+}

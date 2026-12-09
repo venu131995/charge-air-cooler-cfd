@@ -1,6 +1,6 @@
 """CFD of cylinder and tube-bank heat transfer, validation against experimental correlations, reduced cooler model.
 
-Writes results/cylinder.csv, results/tube_bank.csv, results/summary.json and figures/fig2-fig5.
+Writes results/cylinder.csv, results/tube_bank.csv, results/summary.json and figures/fig2-fig4.
 Run with the FEniCSx environment (python from ~/micromamba/envs/fx).
 """
 import json

@@ -1,0 +1,17 @@
+# conda-forge environment used for all results (macOS arm64, December 2026).
+# Create with: micromamba create -n fx -f environment.yml   (or conda env create -f environment.yml)
+name: fx
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - fenics-dolfinx=0.11.0     # with fenics-basix 0.11.0, fenics-ffcx 0.11.0, fenics-ufl 2026.1.0
+  - petsc=3.25.6              # with MUMPS 5.8.2
+  - petsc4py=3.25.6
+  - mpi4py=4.1.2
+  - openmpi=5.0.11
+  - python-gmsh=4.15.2        # gmsh 4.15.2
+  - numpy=2.5.3
+  - pandas=3.0.6
+  - matplotlib=3.11.2
+  - pytest=9.1.1
